@@ -63,5 +63,5 @@
   window.Market = { load, rates: () => rates, conv, line, giftCard, tonToStars, loadLottie };
   load(); setInterval(load, 5 * 60_000);
   const q = new URLSearchParams(location.search).get('gift');           // ?gift=hexpot-10348 shows a gift card (handy for checks)
-  if (q) { const d = document.createElement('div'); d.className = 'nftc-demo'; d.onclick = () => d.remove(); document.body.append(d); giftCard(q, d); }
+  if (q) { const d = document.createElement('div'); d.className = 'nftc-preview'; d.onclick = () => d.remove(); document.body.append(d); giftCard(q, d); }
 })();

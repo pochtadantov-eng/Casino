@@ -89,7 +89,7 @@ function paintUser() {
     if (tgUser?.photo_url) { a.style.backgroundImage = `url(${tgUser.photo_url})`; a.textContent = ''; } else a.textContent = init;
   }
   $('#uname').textContent = name; $('#pname').textContent = name;
-  $('#pid').textContent = tgUser ? '@' + (tgUser.username || tgUser.id) : 'Демо-режим';
+  $('#pid').textContent = tgUser ? '@' + (tgUser.username || tgUser.id) : 'Гость';
 }
 
 // ---------- bonus ----------
