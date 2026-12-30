@@ -36,5 +36,17 @@ window.FG = (function () {
       if (io) io.observe(el);
     });
   }
-  return { upgrade, pick, get, html, stars, has: () => Object.keys(C).length > 0 };
+  function renderLive() {
+    const host = document.getElementById('live-gifts');
+    if (!host || !Object.keys(C).length) return;
+    const refs = Object.keys(C).flatMap((slug) => (C[slug].items || []).slice(0, 3).map((it) => ({ slug, n: it.n })));
+    const items = refs.slice(0, 5);
+    host.innerHTML = `<span class="live-label"><i></i>Live</span>` + items.map((ref) => {
+      const g = get(ref), ton = Number(g.ton || 0).toFixed(g.ton < 10 ? 2 : 1);
+      return `<button class="live-gift" style="--gift-color:${g.rgb.join(',')}" aria-label="${g.name}, ${ton} TON">${html(ref, 'live-gift-img')}<span class="live-gift-ton">${ton} TON</span></button>`;
+    }).join('');
+    upgrade(host);
+  }
+  return { upgrade, pick, get, html, stars, has: () => Object.keys(C).length > 0, renderLive };
 })();
+window.FG.renderLive();
